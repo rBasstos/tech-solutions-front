@@ -1,0 +1,65 @@
+/* Estilo geral da página */
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 40px;
+
+    background-image: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+p, ul, ol, img{
+    background-color: rgba(255,255,255,0.9);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Título principal */
+h1{
+    text-align: center;
+    color: white;
+    background-color: #1f4e79;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Subtítulos */
+h2{
+    color: #fbfbfb;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 5px;
+}
+
+/* Texto */
+p{
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Listas */
+ul, ol{
+    background-color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+}
+
+/* Links */
+a{
+    color: #0a66c2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+
+/* Imagem */
+img{
+    display: block;
+    margin: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+}
