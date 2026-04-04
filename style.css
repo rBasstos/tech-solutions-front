@@ -38,11 +38,8 @@ body {
 }
 
 .cabecalho {
-    position: relative; 
     background: linear-gradient(135deg, var(--cor-destaque-inferior) 0%, var(--cor-destaque-limite) 100%);
     color: #ffffff;
-    padding: 4rem 1rem;
-    text-align: center;
     box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
@@ -58,39 +55,12 @@ body {
     font-size: 1.2rem;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
+    z-index: 10;
 }
 
 .botao-tema:hover {
     background-color: rgba(255, 255, 255, 0.4);
     transform: scale(1.05);
-}
-
-.container-cabecalho {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.titulo-principal {
-    font-size: 3rem;
-    margin-bottom: 0.5rem;
-    letter-spacing: 1px;
-}
-
-.subtitulo-cabecalho {
-    font-size: 1.2rem;
-    font-weight: 300;
-    opacity: 0.9;
-}
-
-.conteudo-principal {
-    max-width: 1100px;
-    width: 100%; 
-    margin: 2rem auto 3rem auto; 
-    padding: 0 1rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    flex: 1; 
 }
 
 .cartao {
@@ -117,28 +87,17 @@ body {
     padding-bottom: 0.8rem;
 }
 
-.secao-apresentacao {
-    grid-column: 1 / -1; 
-    display: grid;
-    grid-template-columns: 1fr 1fr; 
-    gap: 2rem;
-    align-items: center;
-}
-
 .texto-descricao {
     text-align: justify;
     font-size: 1.05rem;
 }
 
 .imagem-destaque {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
     background-color: var(--cor-borda-linha);
     min-height: 250px;
     object-fit: cover;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
 }
 
 .lista-servicos, 
@@ -157,37 +116,50 @@ body {
     font-size: 0.9rem;
 }
 
+.form-control {
+    background-color: var(--cor-fundo-pagina);
+    color: var(--cor-texto-principal);
+    border: 1px solid var(--cor-borda-linha);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background-color: var(--cor-fundo-pagina);
+    color: var(--cor-texto-principal);
+    border-color: var(--cor-intermediaria);
+    box-shadow: 0 0 0 0.25rem rgba(83, 53, 195, 0.25);
+}
+
+
+body.tema-escuro .form-control::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.botao-formulario {
+    background-color: var(--cor-intermediaria);
+    color: #ffffff;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.botao-formulario:hover {
+    background-color: var(--cor-destaque-limite);
+    transform: translateY(-2px);
+}
+
 .rodape {
     background-color: #212529;
     color: #ffffff;
-    text-align: center;
-    padding: 1.5rem 1rem 1rem 1rem;
-}
-
-.titulo-rodape {
-    margin-bottom: 0.8rem;
-    font-size: 1.2rem;
-}
-
-.informacoes-contato {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-bottom: 1rem;
-    font-size: 0.95rem;
-}
-
-.informacoes-contato p {
-    margin-bottom: 0;
 }
 
 .informacoes-contato i {
     color: var(--cor-intermediaria);
     margin-right: 5px;
-}
-
-.links-uteis {
-    margin-bottom: 1rem;
 }
 
 .botao-link {
@@ -205,54 +177,6 @@ body {
 
 .botao-link:hover {
     background-color: var(--cor-intermediaria);
+    color: #ffffff;
     transform: translateY(-2px);
-}
-
-
-@media (max-width: 600px) {
-    .conteudo-principal {
-        margin-top: 1rem; 
-        gap: 1.5rem;
-    }
-
-    .secao-apresentacao {
-        grid-template-columns: 1fr; 
-        gap: 1.5rem;
-    }
-}
-
-@media (max-width: 600px) {
-    .cabecalho {
-        padding: 4rem 1rem 2rem 1rem; 
-    }
-
-    .botao-tema {
-        top: 1rem;
-        left: 1rem;
-        padding: 0.4rem 0.6rem;
-        font-size: 1rem; 
-    }
-
-    .titulo-principal {
-        font-size: 2.2rem; 
-        margin-top: 1rem; 
-    }
-
-    .subtitulo-cabecalho {
-        font-size: 1rem;
-    }
-
-    .conteudo-principal {
-        margin-top: -1rem; 
-        gap: 1.5rem;
-    }
-
-    .cartao {
-        padding: 1.5rem; 
-    }
-
-    .informacoes-contato {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
 }
