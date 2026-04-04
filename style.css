@@ -1,65 +1,258 @@
-/* Estilo geral da página */
-body{
-    font-family: Arial, Helvetica, sans-serif;
+:root {
+    --cor-fundo-pagina: #f0f2f5;
+    --cor-fundo-cartao: #ffffff;
+    --cor-texto-principal: #333333;
+    --cor-texto-secundario: #6c757d;
+    --cor-borda-linha: #e9ecef;
+    --cor-destaque-inferior: #3683f7;
+    --cor-destaque-limite: #390888;
+    --cor-intermediaria: #5335c3;
+}
+
+* {
     margin: 0;
-    padding: 40px;
-
-    background-image: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-p, ul, ol, img{
-    background-color: rgba(255,255,255,0.9);
-    padding: 10px;
-    border-radius: 8px;
+body.tema-escuro {
+    --cor-fundo-pagina: #18191a; 
+    --cor-fundo-cartao: #242526; 
+    --cor-texto-principal: #e4e6eb; 
+    --cor-texto-secundario: #b0b3b8; 
+    --cor-borda-linha: #3a3b3c; 
+    --cor-destaque-inferior: #5b9bf8; 
+    --cor-destaque-limite: #5d25c4; 
+    --cor-intermediaria: #7357d6; 
 }
 
-/* Título principal */
-h1{
-    text-align: center;
-    color: white;
-    background-color: #1f4e79;
-    padding: 20px;
-    border-radius: 8px;
-}
-
-/* Subtítulos */
-h2{
-    color: #fbfbfb;
-    border-bottom: 2px solid #000000;
-    padding-bottom: 5px;
-}
-
-/* Texto */
-p{
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo-pagina);
+    color: var(--cor-texto-principal);
     line-height: 1.6;
-    color: #333;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* Listas */
-ul, ol{
-    background-color: white;
-    padding: 15px 30px;
+.cabecalho {
+    position: relative; 
+    background: linear-gradient(135deg, var(--cor-destaque-inferior) 0%, var(--cor-destaque-limite) 100%);
+    color: #ffffff;
+    padding: 4rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.botao-tema {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-/* Links */
-a{
-    color: #0a66c2;
-    text-decoration: none;
-    font-weight: bold;
+.botao-tema:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
 }
 
-a:hover{
-    text-decoration: underline;
+.container-cabecalho {
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
-/* Imagem */
-img{
-    display: block;
-    margin: auto;
+.titulo-principal {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.subtitulo-cabecalho {
+    font-size: 1.2rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.conteudo-principal {
+    max-width: 1100px;
+    width: 100%; 
+    margin: 2rem auto 3rem auto; 
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    flex: 1; 
+}
+
+.cartao {
+    background-color: var(--cor-fundo-cartao);
+    padding: 2rem;
     border-radius: 10px;
-    margin-top: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--cor-intermediaria);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cartao:hover {
+    transform: translateY(-3px);
+}
+
+.titulo-secao {
+    color: var(--cor-intermediaria);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid var(--cor-borda-linha);
+    padding-bottom: 0.8rem;
+}
+
+.secao-apresentacao {
+    grid-column: 1 / -1; 
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 2rem;
+    align-items: center;
+}
+
+.texto-descricao {
+    text-align: justify;
+    font-size: 1.05rem;
+}
+
+.imagem-destaque {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background-color: var(--cor-borda-linha);
+    min-height: 250px;
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.lista-servicos, 
+.lista-equipe {
+    padding-left: 1.2rem;
+    list-style-type: disc;
+}
+
+.item-lista {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+.cargo {
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+}
+
+.rodape {
+    background-color: #212529;
+    color: #ffffff;
+    text-align: center;
+    padding: 1.5rem 1rem 1rem 1rem;
+}
+
+.titulo-rodape {
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+}
+
+.informacoes-contato {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.informacoes-contato p {
+    margin-bottom: 0;
+}
+
+.informacoes-contato i {
+    color: var(--cor-intermediaria);
+    margin-right: 5px;
+}
+
+.links-uteis {
+    margin-bottom: 1rem;
+}
+
+.botao-link {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: var(--cor-intermediaria);
+    padding: 0.4rem 1rem;
+    margin: 0.3rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.botao-link:hover {
+    background-color: var(--cor-intermediaria);
+    transform: translateY(-2px);
+}
+
+
+@media (max-width: 600px) {
+    .conteudo-principal {
+        margin-top: 1rem; 
+        gap: 1.5rem;
+    }
+
+    .secao-apresentacao {
+        grid-template-columns: 1fr; 
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .cabecalho {
+        padding: 4rem 1rem 2rem 1rem; 
+    }
+
+    .botao-tema {
+        top: 1rem;
+        left: 1rem;
+        padding: 0.4rem 0.6rem;
+        font-size: 1rem; 
+    }
+
+    .titulo-principal {
+        font-size: 2.2rem; 
+        margin-top: 1rem; 
+    }
+
+    .subtitulo-cabecalho {
+        font-size: 1rem;
+    }
+
+    .conteudo-principal {
+        margin-top: -1rem; 
+        gap: 1.5rem;
+    }
+
+    .cartao {
+        padding: 1.5rem; 
+    }
+
+    .informacoes-contato {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
 }
